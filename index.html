@@ -71,7 +71,6 @@
         }
 
         #success { display: none; flex-direction: column; align-items: center; }
-        .meme-img { width: 100%; border-radius: 15px; margin-top: 15px; }
     </style>
 </head>
 <body>
@@ -79,9 +78,6 @@
     <div id="quiz" class="container">
         <h1>Shannon, will you be my Valentine? ❤️</h1>
         
-        <img src="us.jpg" alt="Us" class="couple-img">
-        
-        <p class="caption">"I will always love you this way!"</p>
         <p class="challenge">Just you try hitting No! 😉</p>
 
         <div class="buttons">
@@ -93,8 +89,9 @@
 
     <div id="success" class="container">
         <h1>Smart choice! Happy Valentine's Day!</h1>
-        <p>You're stuck with me. Phil knows what's up.</p>
-        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5M3Z6ZzV6ZzV6ZzV6ZzV6ZzV6ZzV6ZzV6ZzV6ZzV6ZzV6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l2R0eYELIn762G9Y4/giphy.gif" class="meme-img">
+        <img src="us.jpg" alt="Us" class="couple-img">
+        <p class="caption">"I will always love you this way!"</p>
+        <p>You're stuck with me. Phil Dunphy would be proud!</p>
     </div>
 
     <script>
@@ -102,7 +99,6 @@
             const btn = document.getElementById('noBtn');
             const note = document.getElementById('loveNote');
             
-            // Calculate random movement
             const x = Math.random() * (window.innerWidth - btn.offsetWidth - 50);
             const y = Math.random() * (window.innerHeight - btn.offsetHeight - 50);
             
