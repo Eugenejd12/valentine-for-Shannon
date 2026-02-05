@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Shannon</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 { color: #ff4d6d; margin-bottom: 10px; font-size: 1.8rem; }
+
+        .couple-img {
+            width: 100%;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 5px solid #ffb3c1;
+        }
+
+        .caption { font-style: italic; color: #590d22; font-size: 1.1rem; margin-bottom: 5px; }
+        .challenge { font-weight: bold; color: #ff4d6d; margin-bottom: 20px; }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 100px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #a4133c; color: white; position: absolute; }
+
+        #loveNote {
+            display: none;
+            color: #ff4d6d;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+
+        #success { display: none; flex-direction: column; align-items: center; }
+        .meme-img { width: 100%; border-radius: 15px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="quiz" class="container">
+        <h1>Shannon, will you be my Valentine? ❤️</h1>
+        
+        <img src="us.jpg" alt="Us" class="couple-img">
+        
+        <p class="caption">"I will always love you this way!"</p>
+        <p class="challenge">Just you try hitting No! 😉</p>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">YES</button>
+            <button id="noBtn" onmouseover="moveButton()">NO</button>
+        </div>
+        <div id="loveNote">I LOVE YOU! ❤️❤️❤️</div>
+    </div>
+
+    <div id="success" class="container">
+        <h1>Smart choice! Happy Valentine's Day!</h1>
+        <p>You're stuck with me. Phil knows what's up.</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5M3Z6ZzV6ZzV6ZzV6ZzV6ZzV6ZzV6ZzV6ZzV6ZzV6ZzV6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l2R0eYELIn762G9Y4/giphy.gif" class="meme-img">
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const note = document.getElementById('loveNote');
+            
+            // Calculate random movement
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 50);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            
+            note.style.display = 'block';
+        }
+
+        function celebrate() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('success').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
